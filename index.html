@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Realistic Digital Piano</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px;">
+
+            <h1 style="margin: 0;">AI Realistic Web Piano</h1>
+        </div>
+        <p>Hyper-realistic audio and UI with AI Teaching Mode!</p>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="songSelect">🎵 Select Tune:</label>
+                <select id="songSelect">
+                    <option value="twinkle">Twinkle Twinkle Little Star (Full)</option>
+                    <option value="ode">Ode to Joy (Full)</option>
+                    <option value="mary">Mary Had a Little Lamb</option>
+                    <option value="furelise">Für Elise</option>
+                    <option value="jingle">Jingle Bells</option>
+                    <option value="happy">Happy Birthday</option>
+                    <option value="bach">Minuet in G (Bach)</option>
+                    <option value="arpeggio">C Major Arpeggio (Extended)</option>
+                </select>
+            </div>
+            <div class="control-group buttons">
+                <button id="btnAutoPlay">🤖 AI Auto-Play</button>
+                <button id="btnTeach">🎓 AI Teach Me</button>
+                <button id="btnStop" class="stop-btn">🛑 Stop AI</button>
+            </div>
+            <div class="status-display" id="statusDisplay">Ready to play manually!</div>
+        </div>
+
+        <div class="piano-wrapper">
+            <div class="piano">
+                <!-- OCTAVE 1 (C4-B4) -->
+                <div data-note="C4" class="key white" data-key="a"><span class="key-label">A</span></div>
+                <div data-note="C#4" class="key black" data-key="w"><span class="key-label">W</span></div>
+                <div data-note="D4" class="key white" data-key="s"><span class="key-label">S</span></div>
+                <div data-note="D#4" class="key black" data-key="e"><span class="key-label">E</span></div>
+                <div data-note="E4" class="key white" data-key="d"><span class="key-label">D</span></div>
+                <div data-note="F4" class="key white" data-key="f"><span class="key-label">F</span></div>
+                <div data-note="F#4" class="key black" data-key="t"><span class="key-label">T</span></div>
+                <div data-note="G4" class="key white" data-key="g"><span class="key-label">G</span></div>
+                <div data-note="G#4" class="key black" data-key="y"><span class="key-label">Y</span></div>
+                <div data-note="A4" class="key white" data-key="h"><span class="key-label">H</span></div>
+                <div data-note="A#4" class="key black" data-key="u"><span class="key-label">U</span></div>
+                <div data-note="B4" class="key white" data-key="j"><span class="key-label">J</span></div>
+
+                <!-- OCTAVE 2 (C5-B5) -->
+                <div data-note="C5" class="key white" data-key="z"><span class="key-label">Z</span></div>
+                <div data-note="C#5" class="key black" data-key="q"><span class="key-label">Q</span></div>
+                <div data-note="D5" class="key white" data-key="x"><span class="key-label">X</span></div>
+                <div data-note="D#5" class="key black" data-key="2"><span class="key-label">2</span></div>
+                <div data-note="E5" class="key white" data-key="c"><span class="key-label">C</span></div>
+                <div data-note="F5" class="key white" data-key="v"><span class="key-label">V</span></div>
+                <div data-note="F#5" class="key black" data-key="r"><span class="key-label">R</span></div>
+                <div data-note="G5" class="key white" data-key="b"><span class="key-label">B</span></div>
+                <div data-note="G#5" class="key black" data-key="5"><span class="key-label">5</span></div>
+                <div data-note="A5" class="key white" data-key="n"><span class="key-label">N</span></div>
+                <div data-note="A#5" class="key black" data-key="6"><span class="key-label">6</span></div>
+                <div data-note="B5" class="key white" data-key="m"><span class="key-label">M</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
