@@ -106,6 +106,48 @@ button:active {
     text-shadow: 0 1px 3px rgba(0,0,0,0.5);
 }
 
+/* Song Sheet / Key Sequence */
+.song-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(20, 20, 30, 0.7);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    max-height: 140px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.sheet-note {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #2a2a35;
+    color: #b0b0c0;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    border-bottom: 3px solid #1a1a25;
+    text-transform: uppercase;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sheet-note.active-sheet-note {
+    background: #ffcf33;
+    color: #000;
+    transform: translateY(3px) scale(1.1);
+    border-bottom: 1px solid #d49a00;
+    box-shadow: 0 0 15px rgba(255, 207, 51, 0.6), inset 0 0 5px rgba(255, 255, 255, 0.8);
+    z-index: 2;
+}
+
+.song-sheet::-webkit-scrollbar { width: 8px; }
+.song-sheet::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+.song-sheet::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+
 /* Hyper-Realistic Piano Body */
 .piano-wrapper {
     perspective: 1200px; /* Essential for 3D key rotation */
@@ -259,8 +301,80 @@ button:active {
 .piano-wrapper::-webkit-scrollbar-thumb { background: #555; border-radius: 5px; }
 .piano-wrapper::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 5px; }
 
+/* ========================================= */
+/* Note Display Inline Panel                 */
+/* ========================================= */
+.side-note-display {
+    background: rgba(40, 40, 60, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.side-note-label {
+    font-size: 14px;
+    color: #b0b0c0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.side-note-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #4facfe;
+    text-shadow: 0 0 10px rgba(79, 172, 254, 0.6);
+    min-width: 40px;
+    text-align: center;
+    transition: transform 0.1s ease, color 0.1s ease;
+}
+
+.side-note-value.pop {
+    transform: scale(1.15);
+    color: #00f2fe;
+    text-shadow: 0 0 20px rgba(0, 242, 254, 0.9);
+}
+
 @media (max-width: 850px) {
     .white { width: 40px; height: 210px; }
     .black { width: 26px; height: 130px; margin-left: -13px; margin-right: -13px; }
     .key-label { font-size: 11px; }
+}
+
+/* Rotate Device Overlay */
+.rotate-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #1a1a2e;
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.rotate-message h2 {
+    margin: 15px 0;
+    font-weight: 300;
+}
+
+.rotate-message p {
+    color: #b0b0c0;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+    .rotate-overlay {
+        display: flex;
+    }
+    .container {
+        display: none !important;
+    }
 }

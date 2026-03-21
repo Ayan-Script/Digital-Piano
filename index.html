@@ -10,6 +10,13 @@
 </head>
 
 <body>
+    <div id="rotateDeviceOverlay" class="rotate-overlay">
+        <div class="rotate-message">
+            <span style="font-size: 48px;">📱🔄</span>
+            <h2>Please Rotate Your Device</h2>
+            <p>This piano app requires landscape mode to comfortably view all keys.</p>
+        </div>
+    </div>
     <div class="container">
         <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px;">
 
@@ -37,6 +44,12 @@
                 <button id="btnStop" class="stop-btn">🛑 Stop AI</button>
             </div>
             <div class="status-display" id="statusDisplay">Ready to play manually!</div>
+            <div class="song-sheet" id="songSheet"></div>
+        </div>
+
+        <div id="sideNoteDisplay" class="side-note-display">
+            <div class="side-note-label">Current Note:</div>
+            <div class="side-note-value" id="currentNoteValue">-</div>
         </div>
 
         <div class="piano-wrapper">
@@ -76,3 +89,4 @@
 </body>
 
 </html>
+// This is the HTML structure for the AI Realistic Web Piano application. It includes a responsive design with a piano keyboard, control buttons for AI features, a status display, and a song sheet area. The piano keys are labeled with both their musical note and corresponding keyboard key for easy playability. The rotate device overlay prompts users to switch to landscape mode for optimal experience on mobile devices.

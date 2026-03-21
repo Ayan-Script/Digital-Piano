@@ -16,6 +16,11 @@ const noteFrequencies = {
     'A#5': 932.33, 'B5': 987.77
 };
 
+const noteToKeyMap = {};
+for (const [key, note] of Object.entries(keyToNoteMap)) {
+    noteToKeyMap[note] = key;
+}
+
 // ====== AUDIO SYSTEM (REALISTIC PIANO SYNTHESIS) ======
 const activeOscillators = {};
 const activeKeys = new Set();
@@ -79,6 +84,7 @@ function playNote(note, aiDuration = 0) {
     osc2.start(now);
     
     activeOscillators[note] = { osc1, osc2, gainNode };
+    updateNoteDisplay(note);
 
     // Automatically stop if AI sets a duration
     if (aiDuration > 0) {
@@ -101,10 +107,29 @@ function stopNote(note) {
         osc2.stop(now + releaseTime);
         
         delete activeOscillators[note];
+        updateNoteDisplay();
     }
 }
 
 // ====== VISUAL UI STATE UPDATES ======
+function updateNoteDisplay(newNote = null) {
+    const currentNoteValue = document.getElementById('currentNoteValue');
+    if (!currentNoteValue) return;
+
+    const activeNoteNames = Object.keys(activeOscillators);
+    if (activeNoteNames.length > 0) {
+        currentNoteValue.innerText = activeNoteNames.join(' ');
+        if (newNote) {
+            currentNoteValue.classList.remove('pop');
+            void currentNoteValue.offsetWidth; // trigger reflow
+            currentNoteValue.classList.add('pop');
+        }
+    } else {
+        currentNoteValue.innerText = '-';
+        currentNoteValue.classList.remove('pop');
+    }
+}
+
 function highlightKey(keyElement) { if (keyElement) keyElement.classList.add('active'); }
 function unhighlightKey(keyElement) { if (keyElement) keyElement.classList.remove('active'); }
 
@@ -236,6 +261,27 @@ const btnTeach = document.getElementById('btnTeach');
 const btnStop = document.getElementById('btnStop');
 const songSelect = document.getElementById('songSelect');
 
+function renderSongSheet() {
+    const songId = songSelect.value;
+    const songData = songs[songId];
+    const sheetEl = document.getElementById('songSheet');
+    if (!sheetEl) return;
+    
+    sheetEl.innerHTML = '';
+    songData.forEach((item, index) => {
+        const keyChar = noteToKeyMap[item.note] || '?';
+        const span = document.createElement('span');
+        span.className = 'sheet-note';
+        span.id = `sheet-note-${index}`;
+        span.innerText = keyChar.toUpperCase();
+        sheetEl.appendChild(span);
+    });
+}
+songSelect.addEventListener('change', (e) => {
+    e.target.blur();
+    renderSongSheet();
+});
+
 function getKeyElementByNote(note) {
     const entry = Object.entries(keyToNoteMap).find(([k, v]) => v === note);
     if (entry) return document.querySelector(`.key[data-key="${entry[0]}"]`);
@@ -260,12 +306,20 @@ async function aiAutoPlay() {
         
         // Physically press UI
         if (keyEl) highlightKey(keyEl);
+        const sheetSpan = document.getElementById(`sheet-note-${i}`);
+        if (sheetSpan) {
+            // center it in scroll view
+            sheetSpan.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            sheetSpan.classList.add('active-sheet-note');
+        }
+        
         playNote(noteStruct.note, noteStruct.dur); // Auto-decaying note
         
         // Wait duration of the note minus a small gap for mechanical realism
         await new Promise(r => setTimeout(r, noteStruct.dur - 50));
         
         if (keyEl) unhighlightKey(keyEl);
+        if (sheetSpan) sheetSpan.classList.remove('active-sheet-note');
         
         // Gap between notes
         await new Promise(r => setTimeout(r, 50));
@@ -291,6 +345,7 @@ function aiTeachStart() {
 function highlightNextTeachKey() {
     // Remove all previous highlights
     document.querySelectorAll('.teaching-highlight').forEach(el => el.classList.remove('teaching-highlight'));
+    document.querySelectorAll('.active-sheet-note').forEach(el => el.classList.remove('active-sheet-note'));
     
     if (teachIndex >= currentSongData.length) {
         // Finished!
@@ -299,10 +354,18 @@ function highlightNextTeachKey() {
         return;
     }
     
-    const nextNote = currentSongData[teachIndex].note;
+    const noteStruct = currentSongData[teachIndex];
+    if (!noteStruct) return;
+    const nextNote = noteStruct.note;
     const keyEl = getKeyElementByNote(nextNote);
     if (keyEl) {
         keyEl.classList.add('teaching-highlight');
+    }
+    
+    const sheetSpan = document.getElementById(`sheet-note-${teachIndex}`);
+    if (sheetSpan) {
+        sheetSpan.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        sheetSpan.classList.add('active-sheet-note');
     }
 }
 
@@ -332,13 +395,17 @@ function stopAiProcess() {
     isAiTeaching = false;
     document.querySelectorAll('.teaching-highlight').forEach(el => el.classList.remove('teaching-highlight'));
     document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.active-sheet-note').forEach(el => el.classList.remove('active-sheet-note'));
     statusTxt.innerText = "🛑 AI Stopped. Free play mode.";
 }
 
 // Bind Buttons
-btnAutoPlay.addEventListener('click', aiAutoPlay);
-btnTeach.addEventListener('click', aiTeachStart);
-btnStop.addEventListener('click', stopAiProcess);
+btnAutoPlay.addEventListener('click', (e) => { e.target.blur(); aiAutoPlay(); });
+btnTeach.addEventListener('click', (e) => { e.target.blur(); aiTeachStart(); });
+btnStop.addEventListener('click', (e) => { e.target.blur(); stopAiProcess(); });
+
+// Initialize sheet on load
+renderSongSheet();
 
 // ====== HUMAN EVENT LISTENERS ======
 const keys = document.querySelectorAll('.key');
@@ -381,6 +448,7 @@ window.addEventListener('keydown', (e) => {
     const note = keyToNoteMap[char];
     
     if (note) {
+        e.preventDefault(); // Prevent focusing/typing in dropdowns or scrolling
         activeKeys.add(char);
         playNote(note);
         highlightKey(document.querySelector(`.key[data-key="${char}"]`));
